@@ -1,0 +1,14 @@
+# Windows/Linux: NVIDIA kartlar için CUDA'lı PyTorch (kart yoksa CPU'da da çalışır)
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132 ; sys_platform != "darwin"
+# Mac: standart paket MPS desteğiyle gelir
+torch==2.15.0 ; sys_platform == "darwin"
+
+# 5.25+ sürümleri "kernels" paketini zorunlu kılıyor; Windows Akıllı Uygulama Denetimi onu engelliyor
+transformers==5.24.1
+opencv-python==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+tqdm==4.70.2

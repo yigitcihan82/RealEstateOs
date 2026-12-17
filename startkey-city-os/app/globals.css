@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d9e3f4;
+  --color-navy-200: #b3c6e6;
+  --color-navy-600: #2b4a7e;
+  --color-navy-700: #1f3a68;
+  --color-navy-800: #142b52;
+  --color-navy-900: #0d1f3d;
+  --color-navy-950: #07142a;
+  --color-gold-300: #f4d58a;
+  --color-gold-400: #ecc05a;
+  --color-gold-500: #d9a63a;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  background: #f3f5f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop { animation: pop-in 0.25s ease-out; }
+
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 rgba(236, 192, 90, 0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(236, 192, 90, 0); }
+}
+.animate-flash { animation: flash 1.2s ease-out 2; }
+
+.buffer-stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(100, 116, 139, 0.18) 0 4px, transparent 4px 8px);
+}
+
+/* Yazdırma: yalnızca .print-area içeriği basılır (Yer Gösterme Belgesi, Branda, Rapor) */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; box-shadow: none !important; border: 0 !important; }
+  .no-print { display: none !important; }
+  .modal-root { position: static !important; background: none !important; backdrop-filter: none !important; }
+  @page { size: A4; margin: 14mm; }
+}
